@@ -38,6 +38,7 @@ DEBUG = os.environ.get('DEBUG', False) == 'True'
 
 ALLOWED_HOSTS = [
     '0.0.0.0',
+    '127.0.0.1',
     '192.168.1.96',
     'localhost',
     'v1131340.hosted-by-vdsina.ru',
@@ -68,11 +69,12 @@ INSTALLED_APPS = [
     # 3rd party
     'rest_framework',
     'debug_toolbar',
-    'django_htmx',
+    # 'django_htmx',
     'crispy_forms',
     'crispy_bootstrap5',
     'corsheaders',
     'djmoney',
+    'turbo_helper',
 
     # Local
     'accounts',
@@ -90,7 +92,8 @@ CURRENCY_CHOICES = [('RUB', '₽'), ('USD', '$'), ('EUR', '€')]
 MIDDLEWARE = [
     'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware', # right below `.SecurityMiddleware`
+    # 'turbo_helper.middleware.TurboMiddleware',
+    # 'whitenoise.middleware.WhiteNoiseMiddleware', # right below `.SecurityMiddleware`
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -100,7 +103,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 
     # 3rd party
-    'django_htmx.middleware.HtmxMiddleware',
+    # 'django_htmx.middleware.HtmxMiddleware',
 ]
 
 # CORS_ORIGIN_ALLOW_ALL = True
@@ -149,6 +152,8 @@ DATABASES = {
 
 # Users
 AUTH_USER_MODEL = "accounts.CustomUser"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"
 
 
 # Password validation
@@ -196,3 +201,7 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+LOGIN_URL = "/accounts/login/"
+LOGIN_REDIRECT_URL = "/accounts/index/"
+LOGOUT_REDIRECT_URL = 'index' 
+

@@ -7,6 +7,7 @@ class CustomUserCreationForm(UserCreationForm):
     class Meta(UserCreationForm):
         model = CustomUser
         fields = UserCreationForm.Meta.fields
+        # fields = ("username", "email")
 
 
 class CustomUserChangeForm(UserChangeForm):

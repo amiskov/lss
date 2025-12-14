@@ -1,20 +1,29 @@
-{% for a in activities %}
-  <form
-    style="margin: 0 .5em .5em 0; display: inline-block;"
-    hx-post="{% url 'add_acted_activity' a.id %}"
-    hx-target="#table-and-form">
-    {% csrf_token %}
-    <input type="hidden" name="query_date" value="{{ query_date|date:"Y-m-d" }}">
-    <button type="submit"
-    {% if a.activity_type == "good" %}
-      class="btn-success btn"
-      {% elif a.activity_type == "bad" %}
-      class="btn-danger btn"
-    {% else %}
-      class="btn-secondary btn"
-    {% endif %}
-    >{{ a.name }}</button>
-  </form>
-{% endfor %}
+{% load crispy_forms_tags %}
 
-{% include 'activities/_partials/add_activity_button.html' %}
+    <form method="POST" action="{% url 'add_acted_activity' %}">
+        {% csrf_token %}
+        {% for a in activities %}
+            <button type="submit"
+                    name="activity_id"
+                    data-turbo-frame="mainContent"
+                    value="{{ a.id }}"
+                    {% if a.activity_type == "good" %}
+                    class="btn-success btn"
+                    {% elif a.activity_type == "bad" %}
+                    class="btn-danger btn"
+                    {% else %}
+                    class="btn-secondary btn"
+                    {% endif %}
+            >{{ a.name }}</button>
+        {% endfor %}
+    </form>
+
+    <a class="btn btn-secondary" href="{% url 'add_activity' %}?form=1" title="Add Activity">➕</a>
+    {% if form %}
+        <form id="addActivityForm" action="{% url 'add_activity' %}" method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <input type="submit" value="Save">
+            <a href="{% url 'add_activity' %}?form=0">Cancel</a>
+        </form>
+    {% endif %}

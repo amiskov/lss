@@ -1,4 +1,4 @@
-from django.http import HttpResponseBadRequest, HttpResponseNotAllowed, HttpResponseServerError
+from django.http import HttpResponseBadRequest, HttpResponseServerError, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.generic import UpdateView
@@ -8,6 +8,10 @@ from django.utils.timezone import get_current_timezone
 from ..models import ActedActivity
 
 
+class HttpResponseNoContent(HttpResponse):
+    status_code = 204
+
+
 class ActedUpdateView(UpdateView):
     model = ActedActivity
     fields = ["started", "finished", "note", "tag"]
@@ -15,11 +19,13 @@ class ActedUpdateView(UpdateView):
     template_name = "activities/acted_form.html"
 
     def get_success_url(self):
+        # TODO: too much, вместо главной вернуть partial
         return reverse('index')
 
 
-def add_acted_activity(request, activity_id):
-    _added = ActedActivity.add(activity_id)
+def add_acted_activity(request):
+    if activity_id := request.POST.get("activity_id"):
+        _added = ActedActivity.add(activity_id)
     # messages.success(request,
     #                  f"<b>{added.activity.name}</b> was added successfully!")
     return redirect('index')
@@ -29,8 +35,6 @@ def remove_acted_activity(request, actedactivity_id):
     acted_activity = ActedActivity.objects.get(id=actedactivity_id)
     _activity_name = acted_activity.activity.name
     acted_activity.delete()
-    # messages.success(
-    #     request, f"<b>{activity_name}</b> was removed successfully!")
     return redirect('index')
 
 
@@ -72,7 +76,7 @@ def change_time(request, pk):
         acted.started, acted.finished = new_started, new_finished
         acted.save(update_fields=["started", "finished"])
 
-        if request.htmx:
+        if False:  # request.htmx:
             return redirect('index')
     return render(
         request, 'activities/time_form.html', context={'acted': acted}

@@ -1,34 +1,39 @@
-{% extends "_base.html" %}
-{% load static %}
+{% extends "_base_auth.html" %}
+{% load turbo_helper static %}
 
 {% block title %}Activities{% endblock title %}
 
+
+
 {% block content %}
     <div class="container" style="margin-top: 1rem">
-<div>
-  <div id="activitiesList">
-    {% if activities %}
-      {% include "activities/_partials/activities_list.html" with activities=activities %}
-    {% else %}
-      <p>No activities are available.</p>
-    {% endif %}
-  </div>
-  <ul class="list-inline">
-  {% for d, name in month_days %}
-    <li class="list-inline-item">
-      <a 
-      {% if d == query_date %}
-      class="btn btn-outline-dark"
-      {% endif %}
-      href="?date={{ d|date:'Y-m-d' }}">{{ name }}</a>
-    </li>
-  {% endfor %}
-  </ul>
-          
-        {% include "activities/partial.html" %}
+    <div>
+        <div id="activitiesList">
+            {% if activities %}
+                {% include "activities/_partials/activities_list.html" with activities=activities %}
+            {% else %}
+                <p>No activities are available.</p>
+            {% endif %}
+        </div>
+        <ul class="list-inline">
+            {% for d, name in month_days %}
+                <li class="list-inline-item">
+                    <a
+                            {% if d == query_date %}
+                                class="btn btn-outline-dark"
+                            {% endif %}
+                                href="?date={{ d|date:'Y-m-d' }}">{{ name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        {% turbo_frame "mainContent" refresh="morph" %}
+            {% include "activities/partial.html" %}
+        {% endturbo_frame %}
     </div>
 {% endblock content %}
 
+{% comment "disable chart" %}
 {% block after_footer %}
         <script defer src="{% static 'js/plotly-2.11.1.min.js' %}"></script>
         <script>
@@ -52,3 +57,4 @@
     {% if acted_activities|length > 1 %}
     {% endif %}
 {% endblock after_footer %}
+{% endcomment %}

@@ -1,17 +1,14 @@
 run:
-	./manage.py runserver 0.0.0.0:8080
-
-freeze:
-	pip freeze > requirements.txt
+	uv run manage.py runserver 5555
 
 seed:
-	./manage.py loaddata --format=yaml ./activities/seed.yaml
+	uv run manage.py loaddata --format=yaml ./activities/seed.yaml
 
 shell:
-	./manage.py shell
+	uv run manage.py shell
 
 makemig:
-	./manage.py makemigrations
+	uv run manage.py makemigrations
 
 mig:
-	./manage.py migrate
+	uv run manage.py migrate

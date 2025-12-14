@@ -22,12 +22,12 @@ urlpatterns = [
     path('activities/add_button/',
          views.add_activity_button,
          name='add_activity_button'),
+  path('activities/add/',
+       views.add_acted_activity,
+       name='add_acted_activity'),
 
-    # Acted Activities
+                  # Acted Activities
     path('', views.index, name='index'),
-    path('<int:activity_id>/add/',
-         views.add_acted_activity,
-         name='add_acted_activity'),
     path('<pk>/edit/',
          views.ActedUpdateView.as_view(),
          name='edit_acted_activity'),

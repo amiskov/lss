@@ -23,6 +23,9 @@ from .api_acted import *
 
 
 
+
+from django.contrib.auth.decorators import login_required
+@login_required(login_url="/accounts/login/")
 def index(request):
     activities = Activity.objects.order_by('activity_type')
 
@@ -82,7 +85,7 @@ def index(request):
         'month_days': month_days
     }
 
-    if request.htmx:
+    if False: # request.htmx:
         return render(request, 'activities/partial.html', context)
     else:
         return render(request, 'activities/index.html', context)
