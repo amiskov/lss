@@ -150,10 +150,6 @@ DATABASES = {
     }
 }
 
-# Users
-AUTH_USER_MODEL = "accounts.CustomUser"
-LOGIN_REDIRECT_URL = "home"
-LOGOUT_REDIRECT_URL = "home"
 
 
 # Password validation
@@ -201,7 +197,10 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Users
+AUTH_USER_MODEL = "accounts.CustomUser"
 LOGIN_URL = "/accounts/login/"
-LOGIN_REDIRECT_URL = "/accounts/index/"
-LOGOUT_REDIRECT_URL = 'index' 
+LOGIN_REDIRECT_URL = "activities_list"
+LOGOUT_REDIRECT_URL = LOGIN_URL
 

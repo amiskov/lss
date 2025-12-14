@@ -85,9 +85,5 @@ def index(request):
         'month_days': month_days
     }
 
-    if False: # request.htmx:
-        return render(request, 'activities/partial.html', context)
-    else:
-        return render(request, 'activities/index.html', context)
-
+    return render(request, 'activities/index.html', context)
 

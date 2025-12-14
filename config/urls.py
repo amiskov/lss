@@ -5,7 +5,7 @@ from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('activities.urls'), name="home"),
+    path('activities/', include('activities.urls'), name="activities"),
     path('expenses/', include('expenses.urls'), name="expenses"),
     path('incomes/', include('incomes.urls'), name="incomes"),
     path('accounts/', include('accounts.urls'), name="accounts"),

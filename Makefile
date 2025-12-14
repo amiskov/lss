@@ -12,3 +12,5 @@ makemig:
 
 mig:
 	uv run manage.py migrate
+check:
+	uv run manage.py check

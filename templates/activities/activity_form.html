@@ -1,0 +1,13 @@
+{% extends "_base_auth.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Edit Activity{% endblock title %}
+
+{% block content %}
+    <form method="post" action="{{ request.path }}">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <input class="btn btn-primary" type="submit" value="Save">
+        <a href="{% url 'activities_list' %}">Cancel</a>
+    </form>
+{% endblock content %}

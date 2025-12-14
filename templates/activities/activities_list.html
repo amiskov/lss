@@ -1,0 +1,13 @@
+{% extends '_base_auth.html' %}
+{% load crispy_forms_tags %}
+
+
+{% block content %}
+    <ul>
+        {% for a in activities %}
+            <li class="{{ a.get_css_class }}">
+                <a href="{{ a.get_absolute_url }}">{{ a.name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock content %}
