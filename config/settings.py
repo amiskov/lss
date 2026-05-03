@@ -67,12 +67,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # 3rd party
-    'rest_framework',
-    'debug_toolbar',
-    # 'django_htmx',
+    # 'debug_toolbar',
     'crispy_forms',
     'crispy_bootstrap5',
-    'corsheaders',
+    # 'corsheaders',
     'djmoney',
     'turbo_helper',
 
@@ -90,15 +88,16 @@ CURRENCIES = ('RUB', 'USD', 'EUR')
 CURRENCY_CHOICES = [('RUB', '₽'), ('USD', '$'), ('EUR', '€')]
 
 MIDDLEWARE = [
-    'debug_toolbar.middleware.DebugToolbarMiddleware',
+    # 'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
     # 'turbo_helper.middleware.TurboMiddleware',
     # 'whitenoise.middleware.WhiteNoiseMiddleware', # right below `.SecurityMiddleware`
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
+    # 'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.auth.middleware.LoginRequiredMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 
@@ -203,4 +202,3 @@ AUTH_USER_MODEL = "accounts.CustomUser"
 LOGIN_URL = "/accounts/login/"
 LOGIN_REDIRECT_URL = "activities_list"
 LOGOUT_REDIRECT_URL = LOGIN_URL
-

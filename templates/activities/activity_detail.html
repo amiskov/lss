@@ -2,4 +2,5 @@
 
 {% block content %}
     {{ activity.name }}
+    <a href="{% url 'activity_update' activity.pk %}">Edit</a>
 {% endblock content %}

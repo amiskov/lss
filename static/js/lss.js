@@ -1,3 +1,5 @@
+Turbo.config.forms.mode = "off"; //"on" | "off" | "optin"
+
 document.addEventListener("turbo:submit-start", function (args) {
     console.log('turbo:submit-start');
     console.log(args);
