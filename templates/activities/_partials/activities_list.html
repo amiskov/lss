@@ -1,5 +1,4 @@
 {% load crispy_forms_tags %}
-<turbo-frame id="activitiesList">
     <form method="POST" action="{% url 'add_acted_activity' %}">
         {% csrf_token %}
         {% for a in activities %}
@@ -27,4 +26,3 @@
             <a href="{% url 'add_activity' %}?form=0">Cancel</a>
         </form>
     {% endif %}
-</turbo-frame>

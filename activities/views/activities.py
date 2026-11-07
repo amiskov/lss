@@ -33,7 +33,7 @@ class ActivityUpdateView(generic.UpdateView):
     # template_name = "activities/activity_update.html"
 
     def get_success_url(self):
-        return reverse('activities_list')
+        return reverse('activities_index')
 
 
 def add_activity_button(request):

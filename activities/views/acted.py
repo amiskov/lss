@@ -20,7 +20,7 @@ class ActedUpdateView(UpdateView):
 
     def get_success_url(self):
         # TODO: too much, вместо главной вернуть partial
-        return reverse('index')
+        return reverse('activities_index')
 
 
 def add_acted_activity(request):
@@ -28,14 +28,14 @@ def add_acted_activity(request):
         _added = ActedActivity.add(activity_id)
     # messages.success(request,
     #                  f"<b>{added.activity.name}</b> was added successfully!")
-    return redirect('index')
+    return redirect('activities_index')
 
 
 def remove_acted_activity(request, actedactivity_id):
     acted_activity = ActedActivity.objects.get(id=actedactivity_id)
     _activity_name = acted_activity.activity.name
     acted_activity.delete()
-    return redirect('index')
+    return redirect('activities_index')
 
 
 def show_time(request, pk):
@@ -77,7 +77,7 @@ def change_time(request, pk):
         acted.save(update_fields=["started", "finished"])
 
         if False:  # request.htmx:
-            return redirect('index')
+            return redirect('activities_index')
     return render(
         request, 'activities/time_form.html', context={'acted': acted}
     )

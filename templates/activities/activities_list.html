@@ -6,7 +6,7 @@
     <ul>
         {% for a in activities %}
             <li class="{{ a.get_css_class }}">
-                <a href="{{ a.get_absolute_url }}">{{ a.name }}</a>
+                <a hx-post="/activities/form/">{{ a.name }}</a>
             </li>
         {% endfor %}
     </ul>

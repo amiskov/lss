@@ -72,7 +72,6 @@ INSTALLED_APPS = [
     'crispy_bootstrap5',
     # 'corsheaders',
     'djmoney',
-    'turbo_helper',
 
     # Local
     'accounts',
@@ -90,7 +89,6 @@ CURRENCY_CHOICES = [('RUB', '₽'), ('USD', '$'), ('EUR', '€')]
 MIDDLEWARE = [
     # 'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
-    # 'turbo_helper.middleware.TurboMiddleware',
     # 'whitenoise.middleware.WhiteNoiseMiddleware', # right below `.SecurityMiddleware`
     'django.contrib.sessions.middleware.SessionMiddleware',
     # 'corsheaders.middleware.CorsMiddleware',
@@ -200,5 +198,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Users
 AUTH_USER_MODEL = "accounts.CustomUser"
 LOGIN_URL = "/accounts/login/"
-LOGIN_REDIRECT_URL = "activities_list"
+LOGIN_REDIRECT_URL = "activities_index"
 LOGOUT_REDIRECT_URL = LOGIN_URL

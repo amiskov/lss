@@ -1,5 +1,5 @@
 {% extends "_base_auth.html" %}
-{% load turbo_helper static %}
+{% load static %}
 
 {% block title %}Activities{% endblock title %}
 {% block content %}
@@ -18,12 +18,9 @@
         {% endfor %}
     </ul>
 
-    {% turbo_frame "mainContent" refresh="morph" %}
-        {% include "activities/partial.html" %}
-    {% endturbo_frame %}
+    {% include "activities/partial.html" %}
 {% endblock content %}
 
-{% comment "disable chart" %}
 {% block after_footer %}
         <script defer src="{% static 'js/plotly-2.11.1.min.js' %}"></script>
         <script>
@@ -47,4 +44,3 @@
     {% if acted_activities|length > 1 %}
     {% endif %}
 {% endblock after_footer %}
-{% endcomment %}

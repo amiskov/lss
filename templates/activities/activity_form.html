@@ -8,6 +8,6 @@
         {% csrf_token %}
         {{ form|crispy }}
         <input class="btn btn-primary" type="submit" value="Save">
-        <a href="{% url 'activities_list' %}">Cancel</a>
+        <a href="{% url 'activities_index' %}">Cancel</a>
     </form>
 {% endblock content %}

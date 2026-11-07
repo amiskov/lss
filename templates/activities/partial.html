@@ -1,4 +1,3 @@
-{% load turbo_helper %}
 <div id="table-and-form">
     {% if messages %}
         <div class="messages">
@@ -81,39 +80,34 @@
             {% else %}
                 class="table-secondary"
             {% endif %}>
-                {% dom_id a as a_id %}
-                <turbo-frame id="{{ a_id }}">
-                    <div class="align-middle text-nowrap position-relative">
-                        {% include "activities/_time.html" with acted=a %}
-                    </div>
-                    <div class="align-middle text-nowrap" style="padding-left: 0">
-                        {{ a.activity.name }} <span
-                            class="badge rounded-pill border border-secondary text-secondary">{{ a.duration_for_humans }}</span>
-                    </div>
-                    <div class="align-middle text-nowrap">
-                        {% if a.tag %}
-                            {% for t in a.tag.all %}
-                                <span class="badge bg-secondary">{{ t.name }}</span>
-                            {% endfor %}
-                        {% endif %}
-                    </div>
-                    <div class="align-middle">
-                        {% if a.note %}
-                            <em class="text-secondary">{{ a.note }}</em>
-                        {% endif %}
-                    </div>
-                    <div class="align-middle">
-                        <a href="{{ a.get_absolute_url }}">edit</a>
-                    </div>
-                    <div class="align-middle">
-                        <form style="display: inline-block;" method="POST"
-                              data-turbo-frame="mainContent"
-                              action="{% url 'remove_acted_activity' a.id %}">
-                            {% csrf_token %}
-                            <button class="btn btn-danger" type="submit">&times;</button>
-                        </form>
-                    </div>
-                </turbo-frame>
+                <div class="align-middle text-nowrap position-relative">
+                    {% include "activities/_time.html" with acted=a %}
+                </div>
+                <div class="align-middle text-nowrap" style="padding-left: 0">
+                    {{ a.activity.name }} <span
+                        class="badge rounded-pill border border-secondary text-secondary">{{ a.duration_for_humans }}</span>
+                </div>
+                <div class="align-middle text-nowrap">
+                    {% if a.tag %}
+                        {% for t in a.tag.all %}
+                            <span class="badge bg-secondary">{{ t.name }}</span>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                <div class="align-middle">
+                    {% if a.note %}
+                        <em class="text-secondary">{{ a.note }}</em>
+                    {% endif %}
+                </div>
+                <div class="align-middle">
+                    <a href="{{ a.get_absolute_url }}">edit</a>
+                </div>
+                <div class="align-middle">
+                    <form style="display: inline-block;" method="POST" action="{% url 'remove_acted_activity' a.id %}">
+                        {% csrf_token %}
+                        <button class="btn btn-danger" type="submit">&times;</button>
+                    </form>
+                </div>
             </li>
         {% endfor %}
     </ul>

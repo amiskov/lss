@@ -1,20 +1,16 @@
 {% extends "_base.html" %}
 {% load static %}
-{% load turbo_helper crispy_forms_tags %}
+{% load crispy_forms_tags %}
 
 {% block title %}Activities{% endblock title %}
 
 {% block content %}
-    {% dom_id acted as acted_id %}
-    <turbo-frame id="{{ acted_id }}">
-        <div class="container" style="margin-top: 1rem">
-            <form method="post" action="{{ request.path }}">
-                {% csrf_token %}
-                {{ form|crispy }}
-                <input data-turbo-frame="mainContent"
-                       class="btn btn-primary" type="submit" value="Save">
-                <a href="{% url 'index' %}">Cancel</a>
-            </form>
-        </div>
-    </turbo-frame>
+    <div class="container" style="margin-top: 1rem">
+        <form method="post" action="{{ request.path }}">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <input class="btn btn-primary" type="submit" value="Save">
+            <a href="{% url 'activities_index' %}">Cancel</a>
+        </form>
+    </div>
 {% endblock content %}

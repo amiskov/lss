@@ -6,20 +6,20 @@ from . import views
 
 urlpatterns = [
                   # Activities
-                  path('', login_required(views.ActivitiesListView.as_view()), name='activities_list'),
+                  path('', views.index, name='activities_index'),
+                  path('list/', login_required(views.ActivitiesListView.as_view()), name='activities_list'),
                   path('<int:pk>', login_required(views.ActivityDetailView.as_view()), name='activity_detail'),
                   path('<int:pk>/edit/', login_required(views.ActivityUpdateView.as_view()), name='activity_update'),
 
-                  path('activities/form/', views.add_activity_form, name='add_activity'),
-                  path('activities/add_button/', views.add_activity_button, name='add_activity_button'),
-                  path('activities/add/', views.add_acted_activity, name='add_acted_activity'),
+                  path('form/', views.add_activity_form, name='add_activity'),
+                  path('add_button/', views.add_activity_button, name='add_activity_button'),
+                  path('add/', views.add_acted_activity, name='add_acted_activity'),
 
                   # Acted Activities
-                  path('', views.index, name='index'),
-                  path('<pk>/edit/',
+                  path('acted/<pk>/edit/',
                        views.ActedUpdateView.as_view(),
                        name='edit_acted_activity'),
-                  path('<int:actedactivity_id>/remove/',
+                  path('acted/<int:actedactivity_id>/remove/',
                        views.remove_acted_activity,
                        name='remove_acted_activity'),
 
