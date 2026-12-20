@@ -7,7 +7,7 @@ prod:
 stop:
 	uv run uwsgi --stop ./lss-uwsgi.pid
 # показать дерево запущенных uwsgi процессов: 1 мастер (управляет воркерами) и 2 воркера.
-status:
+proc:
 	ps -ef | grep '[u]wsgi'
 
 seed:
