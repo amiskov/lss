@@ -35,24 +35,10 @@ explicitly enable it only if it has a string value 'True'.
 """
 DEBUG = os.environ.get('DEBUG', False) == 'True' 
 
+allowed_hosts_raw = os.environ.get("ALLOWED_HOSTS", ["localhost"])
+ALLOWED_HOSTS = [s.strip() for s in allowed_hosts_raw.split(",")]
 
-ALLOWED_HOSTS = [
-    '0.0.0.0',
-    '127.0.0.1',
-    '192.168.1.96',
-    'localhost',
-    'v1131340.hosted-by-vdsina.ru',
-    'am.local',
-]
-
-INTERNAL_IPS = (
-    '127.0.0.1',
-    '0.0.0.0',
-    'localhost:3000',
-    '192.168.1.96',
-    'am.local',
-)
-
+INTERNAL_IPS = ALLOWED_HOSTS
 
 
 # Application definition
@@ -111,9 +97,6 @@ CORS_ORIGIN_WHITELIST = (
     'http://localhost:3000',
     'http://localhost',
     'http://0.0.0.0:8000',
-    'http://192.168.1.96:8080',
-    'http://v1131340.hosted-by-vdsina.ru',
-    'http://am.local',
 )
 
 ROOT_URLCONF = 'config.urls'
