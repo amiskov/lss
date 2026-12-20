@@ -6,3 +6,5 @@ staticfiles/
 docker-compose.yml
 .idea/
 .gigaide/
+lss-uwsgi.log
+lss-uwsgi.pid
